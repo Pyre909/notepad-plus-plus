@@ -10,6 +10,12 @@ ours) is `scintilla/MAINTAINER-SURVEY.md`; the tools are described in `README.md
 This file is long: read it by section (grep the headings), not whole. One session per phase: start a fresh Claude Code
 session from `CLAUDE.md` and this block, and run `/compact` with a keep-note before a break of an hour or more.
 
+- **2026-12-04: tools and cleanup.** MSYS2 updated (GCC 16.2.0, Clang 23.1.6) and its MINGW64 GCC removed (the CI's
+  64-bit GCC jobs are UCRT64); Claude Code 2.1.337; Visual Studio Build Tools 18.12.1 (since 2026-11-19) and the other
+  tools current (LLVM is Pyre909's, for another app). Deleted: old test files in `%TEMP%`, the clone's October build
+  outputs, the `C:\symbols` cache, the `doclist-column-width_20261020` branch. Upstream: no release since 8.9.9.1, but
+  44 commits on `master`, among them its own "Apply word wrap per document" (`c3ed07b`): expect a conflict with
+  `pyre`'s per-document wrap at the next sync. PR #18503: no review yet.
 - **2026-11-12: upstream 8.9.9.1 and a release.** The fork's `master` synced to upstream `066c93a` (`gh repo sync`:
   Notepad++ 8.9.9.1, 13 commits: Lao translation, Go to Line made per-monitor aware, Folder as Workspace with symlinks,
   Scintilla's paste into virtual space in `SC_MULTIPASTE_EACH` mode (a fix upstream carries in `scintilla/`), and
@@ -25,7 +31,8 @@ session from `CLAUDE.md` and this block, and run `/compact` with a keep-note bef
   CI on `0a844c0`: all 13 jobs pass. Release `pyre-8.9.9.1-0a844c0` (PGO, unsigned) published, Latest: 8 files, each
   installer's and zip's GitHub digest the SHA-256 the release job printed; plugins, updater and Explorer menu of v8.9.9.1.
   Cleanup afterwards: the fork's 399 Actions artifacts deleted (4.2 GB, every CI and release run since 2026-10-20), the
-  `doclist-column-width_20261020` worktree removed (its branch kept, local and on GitHub; upstream fixed it itself).
+  `doclist-column-width_20261020` worktree removed (upstream fixed it itself); its branch deleted on 2026-12-04, locally
+  and on GitHub (last commit `20f0a90eb1dbeda86cde909c007a7cdfbd0d54c7`, kit 10).
   - Upstream is doing panel DPI itself now ("prepare Clipboard History Panel": more panels to come): the
     `per-monitor-dpi` branch's next rebase conflicts the same way, and its PR may be moot; watch upstream's next commits.
   - The code signing commit (`c280cff`, Azure Artifact Signing, on hold by Pyre909's choice) is kept in the local branch
