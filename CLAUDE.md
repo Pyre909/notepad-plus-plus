@@ -68,7 +68,8 @@ Scintilla patches (see "Where the fork's code is") and its C++23 flag in `scinti
   doesn't load in the ARM64 Explorer: test that with the ARM64 installer. macOS can rescale the VM window, so judge
   rendering from screenshots taken inside Windows, not from what Pyre909 sees on the Mac screen.
 - Visual Studio 2026 (toolset v145) or 2022 (v143) with "Desktop development with C++". The VM has the VS 2026 Build
-  Tools only (18.10.2 since 2026-10-06, VS 2022 removed), which `setup-vm.ps1` installs.
+  Tools only (18.12.1 since 2026-11-19: MSVC 14.52, Windows SDK 10.0.28000; VS 2022 removed), which `setup-vm.ps1`
+  installs.
 - `PowerEditor\visual.net\notepadPlus.sln`; from a Developer PowerShell:
   `msbuild PowerEditor\visual.net\notepadPlus.sln /m /p:configuration=Release /p:platform=x64`
   gives `PowerEditor\bin64\Notepad++.exe`; `/p:platform=ARM64` gives `PowerEditor\binarm64\Notepad++.exe` (native on
@@ -103,7 +104,8 @@ Scintilla patches (see "Where the fork's code is") and its C++23 flag in `scinti
   default every job runs: upstream's filter (only `.md`/`.txt` changed: nothing built; `[force all]` in the title)
   applies with `jobs=auto` only.
 - The CI's GCC and Clang builds also run locally (MSYS2 on the VM since 2026-10-20: UCRT64 GCC, as the CI's 64-bit GCC jobs
-  since upstream's 2026-11 CI change, MINGW64 GCC too, CLANG64 Clang), in a
+  since upstream's 2026-11 CI change, and CLANG64 Clang; MINGW64 GCC removed on 2026-12-04; update with
+  `pacman -Syuu` run twice, each in its own shell: a core update closes the first), in a
   clean worktree: `$Env:MSYSTEM = 'UCRT64'` (or `CLANG64`), `C:\msys64\ucrt64\bin` (or `clang64\bin`) and
   `C:\msys64\usr\bin` first in `PATH`, then `mingw32-make -j 6 -f PowerEditor\gcc\makefile` (about 4 minutes; `DEBUG=1`
   for Debug). Also on the VM: Visual Studio's Clang tools (`/p:PlatformToolset=ClangCL`), WinDbg, Sysinternals (DebugView,
